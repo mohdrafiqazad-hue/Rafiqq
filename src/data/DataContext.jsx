@@ -117,7 +117,12 @@ export function DataProvider({ store, user, role = 'owner', team = null, onLogou
       },
       setRate: (r) => run(store.setRate(r), t('msg.rate', { r: fmtRs(r) })),
       saveExpense: (x, oldDate) => {
-        const item = x.id ? x : { ...x, id: store.newExpenseId() };
+        const who = user?.name || user?.email || '';
+        const old = x.id ? (data.expenses || []).find((y) => y.id === x.id) : null;
+        const meta = old
+          ? { by: old.by || '', byRole: old.byRole || '', editedBy: who }
+          : { by: who, byRole: role };
+        const item = x.id ? { ...x, ...meta } : { ...x, ...meta, id: store.newExpenseId() };
         run(store.saveExpense(item, oldDate), t('msg.xSaved'));
       },
       deleteExpense: (x) => run(store.deleteExpense(x), t('msg.xDeleted')),

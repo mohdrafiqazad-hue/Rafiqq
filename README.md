@@ -28,6 +28,18 @@ Saare log ek hi company ka data dekhte hain. Koi bhi Google se login kar sakta h
 Ye rok sirf app ke buttons me nahi, **Firebase server ke rules (`firestore.rules`) me bhi hai**, isliye koi chalaaki se bhi purani entry nahi badal sakta.
 Malik ka account Firestore me `members/{uid}` (role `owner`) se tay hota hai.
 
+### Telegram group me apne aap hisab
+Har nayi entry, malik ki badli/delete ki hui entry, naya kharcha, naya labour aur roz raat ka poora hisab
+company ke **Telegram group** me apne aap jaata hai (Google ka server bhejta hai; `functions/`).
+
+1. Firebase **Blaze plan**: https://console.firebase.google.com/project/madhur-ganga-minerals/usage/details → Upgrade → Blaze (budget alert laga dein).
+2. Telegram me **@BotFather** (https://t.me/BotFather) → `/newbot` → naam/username → **token** milega (kisi ko na bhejein).
+3. Telegram group me bot ko member jodein aur group me ek baar `/start` likhein.
+4. App → Labour → ⚙️ Settings → **Telegram group**: token Save → **Group dhoondho** → **Test message**. Wahin chunein kya-kya bhejna hai aur roz ka hisab kis time.
+5. Server deploy (ek baar, Blaze ke baad): `npm run deploy:functions`.
+
+Token `private/telegram` me rehta hai; ise sirf malik aur server padh sakte hain.
+
 ### Hisab ke formula
 - Paisa bane = Lage × Rate (us din ka rate entry ke saath save hota hai; rate badalne se purani entry nahi badalti)
 - Cooler baaki = Pichla (opening) cooler + Σ(Le gaye − Wapis aaye)

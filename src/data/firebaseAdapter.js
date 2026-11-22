@@ -141,6 +141,35 @@ export function removeMember(uid) {
   return deleteDoc(doc(db, 'members', uid));
 }
 
+/** Malik: Telegram group ki setting + aakhri message ka haal */
+export function watchTelegram(cb, onError) {
+  init();
+  const state = { cfg: null, status: null };
+  const u1 = onSnapshot(doc(db, 'private', 'telegram'), (s) => { state.cfg = s.data() || {}; cb({ ...state }); }, (e) => onError?.(e));
+  const u2 = onSnapshot(doc(db, 'private', 'tgStatus'), (s) => { state.status = s.data() || null; cb({ ...state }); }, (e) => onError?.(e));
+  return () => { u1(); u2(); };
+}
+
+export function saveTelegram(cfg) {
+  init();
+  return setDoc(doc(db, 'private', 'telegram'), cfg, { merge: true });
+}
+
+/** Server se kaam karwao: 'find' (group dhoondho) ya 'test'. Server nateeja isi document me likhta hai. */
+export function telegramAction(type, onResult) {
+  init();
+  const ref = doc(collection(db, 'private', 'telegram', 'actions'));
+  setDoc(ref, { type, at: serverTimestamp() }).catch((e) => onResult({ ok: false, error: e.message }));
+  const unsub = onSnapshot(ref, (s) => {
+    const d = s.data();
+    if (d && d.doneAt !== undefined) {
+      unsub();
+      onResult(d);
+    }
+  }, (e) => onResult({ ok: false, error: e.message }));
+  return unsub;
+}
+
 /** role ke hisab se store. Labour ko kharche padhne ki permission nahi, isliye unhe load nahi karte. */
 export function createFirebaseStore(uid, role = 'owner') {
   init();

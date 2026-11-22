@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useData } from '../data/DataContext.jsx';
 import { Sheet, useUI } from '../components/ui.jsx';
 import { NumField } from '../components/common.jsx';
@@ -8,6 +8,110 @@ import { fmtDateTime, today } from '../lib/dates.js';
 import { downloadFile } from '../export/index.js';
 import { t } from '../i18n/index.js';
 import { LangPicker } from '../i18n/LangContext.jsx';
+
+/** Malik: Telegram group me apne aap hisab (server function bhejta hai) */
+function TelegramCard() {
+  const { toast } = useUI();
+  const [fb, setFb] = useState(null);
+  const [state, setState] = useState(null);
+  const [token, setToken] = useState('');
+  const [busy, setBusy] = useState('');
+  const [found, setFound] = useState(null);
+
+  useEffect(() => {
+    let unsub = () => {};
+    let alive = true;
+    import('../data/firebaseAdapter.js').then((mod) => {
+      if (!alive) return;
+      setFb(mod);
+      unsub = mod.watchTelegram(setState, (e) => toast(e.message, 'err'));
+    });
+    return () => { alive = false; unsub(); };
+  }, [toast]);
+
+  if (!fb || !state?.cfg) return null;
+  const cfg = state.cfg;
+  const save = (patch, msg = true) => {
+    fb.saveTelegram(patch).catch((e) => toast(e.message, 'err'));
+    if (msg) toast(t('tg.saved'));
+  };
+  const saveToken = () => {
+    if (!token.trim()) return;
+    save({ token: token.trim(), enabled: true });
+    setToken('');
+  };
+  const action = (type) => {
+    setBusy(type);
+    setFound(null);
+    let done = false;
+    const unsub = fb.telegramAction(type, (r) => {
+      done = true;
+      setBusy('');
+      if (!r.ok) return toast(t('tg.fail', { e: r.error }), 'err', 8000);
+      if (type === 'find') {
+        setFound(r.chats || []);
+        if (r.chats?.length === 1) save({ chatId: r.chats[0].id, chatTitle: r.chats[0].title, bot: r.bot || '' });
+      } else toast(t('tg.testOk'), 'ok', 6000);
+    });
+    setTimeout(() => {
+      if (!done) { unsub(); setBusy(''); toast(t('tg.noServer'), 'err', 8000); }
+    }, 60000);
+  };
+  const st = state.status;
+  const on = (k) => cfg[k] !== false;
+  const hours = Array.from({ length: 18 }, (_, i) => i + 6);
+
+  return (
+    <div className="card">
+      <div className="card-title">{t('tg.title')}</div>
+      <p className="muted small">{t('tg.help')}</p>
+      <div className="tg-steps small">
+        <p>{t('tg.step1')} <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">{t('tg.openBot')}</a></p>
+        <p>{t('tg.step2')}</p>
+        <p>{t('tg.step3')}</p>
+      </div>
+      <div className="form">
+        <label className="field"><span>{t('tg.token')}</span>
+          <input value={token} onChange={(e) => setToken(e.target.value)} type="password" autoComplete="off" placeholder={cfg.token ? t('tg.tokenSet') : '123456789:ABC...'} />
+        </label>
+        <button className="btn btn-primary" onClick={saveToken} disabled={!token.trim()}>{t('tg.save')}</button>
+        <div className="row-actions">
+          <button className="btn grow" onClick={() => action('find')} disabled={!cfg.token || !!busy}>{busy === 'find' ? t('tg.finding') : t('tg.find')}</button>
+          <button className="btn grow" onClick={() => action('test')} disabled={!cfg.chatId || !!busy}>{busy === 'test' ? '…' : t('tg.test')}</button>
+        </div>
+        {found && !found.length && <div className="warn-box">{t('tg.noGroups')}</div>}
+        {found && found.length > 1 && (
+          <div className="tg-pick">
+            <div className="small"><b>{t('tg.pick')}</b></div>
+            {found.map((g) => (
+              <button key={g.id} className={`chip ${cfg.chatId === g.id ? 'on' : ''}`} onClick={() => save({ chatId: g.id, chatTitle: g.title })}>{g.title}</button>
+            ))}
+          </div>
+        )}
+        <p className="small"><b>{cfg.chatId ? t('tg.group', { g: cfg.chatTitle || cfg.chatId }) : t('tg.noGroup')}</b></p>
+        <label className="check">
+          <input type="checkbox" checked={!!cfg.enabled} onChange={(e) => save({ enabled: e.target.checked }, false)} />
+          {t('tg.enabled')}
+        </label>
+        <div className="small muted"><b>{t('tg.what')}</b></div>
+        {['entries', 'kharcha', 'labours', 'daily'].map((k) => (
+          <label key={k} className="check">
+            <input type="checkbox" checked={on(k)} onChange={(e) => save({ [k]: e.target.checked }, false)} />
+            {t(`tg.${k}`)}
+            {k === 'daily' && on('daily') && (
+              <select className="tg-hour" value={Number(cfg.dailyHour ?? 21)} onChange={(e) => save({ dailyHour: Number(e.target.value) }, false)} aria-label={t('tg.dailyAt')}>
+                {hours.map((h) => <option key={h} value={h}>{`${h % 12 || 12}:00 ${h >= 12 ? 'PM' : 'AM'}`}</option>)}
+              </select>
+            )}
+          </label>
+        ))}
+        {st && (st.ok
+          ? <p className="small ok-text">{t('tg.lastOk', { what: st.last || '' })}</p>
+          : <p className="error-box">{t('tg.lastFail', { what: st.last || '', e: st.error || '' })}</p>)}
+      </div>
+    </div>
+  );
+}
 
 function Team() {
   const D = useData();
@@ -129,6 +233,7 @@ export default function Settings({ onBack }) {
       </div>
 
       <Team />
+      {D.can.team && D.storeKind === 'firebase' && <TelegramCard />}
 
       <div className="card">
         <div className="card-title">{t('s.lang')}</div>
