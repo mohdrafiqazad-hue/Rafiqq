@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MGM Hisab - Roz ka hisab setup</title>
+<style>
+  :root { --brand: #0d6688; --bg: #f2f5f7; --line: #dbe2e8; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #16202a; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { color: var(--brand); font-size: 22px; margin: 8px 0 4px; }
+  .card { background: #fff; border: 1px solid #e6ebef; border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+  ol { padding-left: 22px; margin: 6px 0; }
+  li { margin: 8px 0; }
+  a { color: var(--brand); font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--brand); color: #fff; font-weight: 700; font-size: 16px; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+  .btn.done { background: #16833a; }
+  textarea { width: 100%; height: 160px; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; background: #fbfcfd; }
+  .warn { background: #fff1e0; border: 1px solid #f3d3ad; color: #7a3d00; border-radius: 10px; padding: 10px 12px; }
+  .muted { color: #5d6b78; font-size: 14px; }
+  code { background: #eef1f4; padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📊 Roz raat ka hisab: Telegram + Email</h1>
+  <p class="muted">Madhur Ganga Minerals · Google Apps Script (free, bina card). Ek baar setup, phir roz raat ~11:45–11:59 apne aap.</p>
+
+  <div class="card">
+    <b>Computer par karna aasaan hai</b> (phone par bhi ho jata hai). Wahi Google account use karein: <b>mohdrafiqazad@gmail.com</b>.
+  </div>
+
+  <div class="card">
+    <b>Step 1: Naya project</b>
+    <ol>
+      <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com par naya project kholein</a></li>
+      <li>Upar "Untitled project" par dabakar naam dein: <code>MGM Hisab</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <b>Step 2: Settings file (appsscript.json)</b>
+    <ol>
+      <li>Baayein taraf ⚙️ <b>Project Settings</b> → <b>"Show 'appsscript.json' manifest file in editor"</b> par ✔ lagayein.</li>
+      <li>Baayein &lt;&gt; <b>Editor</b> → file <code>appsscript.json</code> kholein → usme jo likha hai sab mita kar ye paste karein:</li>
+    </ol>
+    <button class="btn" data-copy="manifest">📋 appsscript.json copy karein</button>
+    <textarea id="manifest" readonly></textarea>
+  </div>
+
+  <div class="card">
+    <b>Step 3: Code (Code.gs)</b>
+    <ol>
+      <li>File <code>Code.gs</code> kholein → sab mita kar ye paste karein → 💾 <b>Save</b>.</li>
+    </ol>
+    <button class="btn" data-copy="code">📋 Code.gs copy karein</button>
+    <textarea id="code" readonly></textarea>
+  </div>
+
+  <div class="card">
+    <b>Step 4: Chalu karein</b>
+    <ol>
+      <li>Upar function wale dabbe me <code>setup</code> chunein → <b>▶ Run</b>.</li>
+      <li>"Authorization required" aaye to <b>Review permissions</b> → apna account chunein.</li>
+      <li>"Google hasn't verified this app" aaye to <b>Advanced</b> → <b>Go to MGM Hisab (unsafe)</b> → <b>Allow</b>.
+        <div class="muted">Ye aapka apna script hai, isliye Google ye chetavni dikhata hai.</div></li>
+      <li>Ab <code>testNow</code> chunein → <b>▶ Run</b>. Telegram group aur Gmail me aaj ka hisab aa jayega. ✅</li>
+    </ol>
+    <p class="warn">Bas! Ab roz raat apne aap jayega. Band karna ho to <code>stop</code> chalayein. Time App ki Settings → Telegram group me badal sakte hain.</p>
+  </div>
+</main>
+<script>
+  for (const [id, file] of [['manifest', 'appsscript.json.txt'], ['code', 'Code.gs.txt']]) {
+    fetch(file, { cache: 'no-store' }).then((r) => r.text()).then((t) => { document.getElementById(id).value = t; });
+  }
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const ta = document.getElementById(b.dataset.copy);
+    try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
+    const old = b.textContent; b.textContent = '✅ Copy ho gaya'; b.classList.add('done');
+    setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 2500);
+  }));
+</script>
+</body>
+</html>

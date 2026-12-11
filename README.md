@@ -40,6 +40,11 @@ company ke **Telegram group** me apne aap jaata hai (Google ka server bhejta hai
 
 Token `private/telegram` me rehta hai; ise sirf malik aur server padh sakte hain.
 
+### Roz raat ka hisab Telegram + Email par (free, bina card)
+Google Apps Script (`apps-script/`) roz raat ~11:45–11:59 Firebase se din ka poora record padh kar
+Telegram group aur Gmail par bhejta hai. Setup page (copy buttons ke saath): https://madhur-ganga-minerals.web.app/setup/
+Ek baar: script.google.com par naya project → `appsscript.json` aur `Code.gs` paste → `setup` Run → `testNow` Run.
+
 ### Hisab ke formula
 - Paisa bane = Lage × Rate (us din ka rate entry ke saath save hota hai; rate badalne se purani entry nahi badalti)
 - Cooler baaki = Pichla (opening) cooler + Σ(Le gaye − Wapis aaye)

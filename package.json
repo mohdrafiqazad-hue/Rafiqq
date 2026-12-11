@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "deploy": "vite build && firebase deploy --only hosting,firestore:rules",
-    "deploy:functions": "firebase deploy --only functions"
+    "deploy:functions": "firebase deploy --only functions",
+    "prebuild": "node -e \"const f=require('fs');f.mkdirSync('public/setup',{recursive:true});f.copyFileSync('apps-script/Code.gs','public/setup/Code.gs.txt');f.copyFileSync('apps-script/appsscript.json','public/setup/appsscript.json.txt')\""
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
