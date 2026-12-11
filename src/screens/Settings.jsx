@@ -99,8 +99,8 @@ function TelegramCard() {
             <input type="checkbox" checked={on(k)} onChange={(e) => save({ [k]: e.target.checked }, false)} />
             {t(`tg.${k}`)}
             {k === 'daily' && on('daily') && (
-              <select className="tg-hour" value={Number(cfg.dailyHour ?? 21)} onChange={(e) => save({ dailyHour: Number(e.target.value) }, false)} aria-label={t('tg.dailyAt')}>
-                {hours.map((h) => <option key={h} value={h}>{`${h % 12 || 12}:00 ${h >= 12 ? 'PM' : 'AM'}`}</option>)}
+              <select className="tg-hour" value={Number(cfg.dailyHour ?? 23)} onChange={(e) => save({ dailyHour: Number(e.target.value) }, false)} aria-label={t('tg.dailyAt')}>
+                {hours.map((h) => <option key={h} value={h}>{`${h % 12 || 12}:59 ${h >= 12 ? 'PM' : 'AM'}`}</option>)}
               </select>
             )}
           </label>

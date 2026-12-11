@@ -97,12 +97,13 @@ export const tgLabours = onDocumentWritten('biz/main/labours/{id}', async (event
   else if (!!before.archived !== !!after.archived) await send(cfg, labourArchivedMsg(l, !!after.archived), `Labour · ${l.name}`);
 });
 
-// Har ghante chalta hai; jo ghanta Settings me chuna hai usi par din ka hisab bhejta hai (din me ek baar)
-export const tgDaily = onSchedule({ schedule: '0 * * * *', timeZone: 'Asia/Kolkata' }, async () => {
+// Har ghante ke :59 par chalta hai; jo ghanta Settings me chuna hai (default raat 11 -> 11:59 PM)
+// usi par din ka poora hisab bhejta hai (din me ek baar)
+export const tgDaily = onSchedule({ schedule: '59 * * * *', timeZone: 'Asia/Kolkata' }, async () => {
   const cfg = await config();
   if (!active(cfg) || cfg.daily === false) return;
   const { date, hour } = istNow();
-  if (hour !== Number(cfg.dailyHour ?? 21) || cfg.lastDaily === date) return;
+  if (hour !== Number(cfg.dailyHour ?? 23) || cfg.lastDaily === date) return;
   await db.doc(CFG).set({ lastDaily: date }, { merge: true });
   const [labs, entries, xm, settings] = await Promise.all([
     db.collection('biz/main/labours').get(),
