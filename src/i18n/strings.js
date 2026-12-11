@@ -453,6 +453,19 @@ export const STRINGS = {
   'tg.lastOk': ['Aakhri message: ✓ {what}', 'Last message: ✓ {what}', 'आखिरी मैसेज: ✓ {what}'],
   'tg.lastFail': ['Aakhri message nahi gaya ({what}): {e}', 'Last message failed ({what}): {e}', 'आखिरी मैसेज नहीं गया ({what}): {e}'],
 
+  // ---------- Bulk entry (ek labour, date-wise) ----------
+  'b.modeDaily': ['Sab labour (roz)', 'All labour (daily)', 'सब लेबर (रोज़)'],
+  'b.modeBulk': ['Ek labour (bulk)', 'One labour (bulk)', 'एक लेबर (बल्क)'],
+  'b.help': ['Ek labour aur shuru ki date chunein. Save karte hi agli khaali date aa jayegi, labour wahi rahega. Purana record bharne ke liye.', 'Pick one labour and a start date. After each save the next empty date opens for the same labour. Good for filling old records.', 'एक लेबर और शुरू की तारीख चुनें। सेव करते ही अगली खाली तारीख आ जाएगी, लेबर वही रहेगा। पुराना रिकॉर्ड भरने के लिए।'],
+  'b.pick': ['Labour chunein', 'Choose labour', 'लेबर चुनें'],
+  'b.filled': ['Is labour ki entry ho gayi', 'Entered for this labour', 'इस लेबर की एंट्री हो गई'],
+  'b.count': ['Is mahine {n} din ki entry', '{n} days entered this month', 'इस महीने {n} दिन की एंट्री'],
+  'b.saveNext': ['✓ Save · agli date', '✓ Save · next date', '✓ सेव · अगली तारीख'],
+  'b.saved': ['{date} save ho gayi ✓ · ab {next}', '{date} saved ✓ · now {next}', '{date} सेव हो गई ✓ · अब {next}'],
+  'b.nextEmpty': ['Agli khaali date ›', 'Next empty date ›', 'अगली खाली तारीख ›'],
+  'b.recent': ['{name} ki pichhli entries', 'Recent entries of {name}', '{name} की पिछली एंट्री'],
+  'b.none': ['Abhi koi entry nahi', 'No entries yet', 'अभी कोई एंट्री नहीं'],
+
   // ---------- Calendar ----------
   'cal.show': ['📅 Calendar dikhayein', '📅 Show calendar', '📅 कैलेंडर दिखाएँ'],
   'cal.hide': ['Calendar chhupayein', 'Hide calendar', 'कैलेंडर छुपाएँ'],

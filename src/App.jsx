@@ -4,7 +4,7 @@ import { DataProvider, useData } from './data/DataContext.jsx';
 import { createLocalStore } from './data/localAdapter.js';
 import { useUI } from './components/ui.jsx';
 import { today, weekStart } from './lib/dates.js';
-import Entry from './screens/Entry.jsx';
+import EntryTab from './screens/EntryTab.jsx';
 import Roz from './screens/Roz.jsx';
 import Mahina from './screens/Mahina.jsx';
 import Report from './screens/Report.jsx';
@@ -75,11 +75,13 @@ function MainShell(props) {
   // Hafta / Mahina tab me chuna hua samay yaad rahe (record dekh kar wapis aane par bhi)
   const [weekWs, setWeekWs] = useState(() => weekStart(today()));
   const [mahinaView, setMahinaView] = useState(() => ({ mode: 'mahina', ws: weekStart(today()), ym: today().slice(0, 7), year: Number(today().slice(0, 4)) }));
-  const state = { tab, setTab, date, setDate, labourId, setLabourId, khata, setKhata, settingsOpen, setSettingsOpen, weekWs, setWeekWs, mahinaView, setMahinaView, labourFilter, setLabourFilter };
+  // Bulk entry: chuna hua labour aur uski date (tab badalne par bhi yaad rahe)
+  const [bulk, setBulk] = useState(() => ({ labourId: null, date: today() }));
+  const state = { tab, setTab, date, setDate, labourId, setLabourId, khata, setKhata, settingsOpen, setSettingsOpen, weekWs, setWeekWs, mahinaView, setMahinaView, labourFilter, setLabourFilter, bulk, setBulk };
   return <Main key={lang} {...props} {...state} />;
 }
 
-function Main({ updateReady, onUpdate, tab, setTab, date, setDate, labourId, setLabourId, khata, setKhata, settingsOpen, setSettingsOpen, weekWs, setWeekWs, mahinaView, setMahinaView, labourFilter, setLabourFilter }) {
+function Main({ updateReady, onUpdate, tab, setTab, date, setDate, labourId, setLabourId, khata, setKhata, settingsOpen, setSettingsOpen, weekWs, setWeekWs, mahinaView, setMahinaView, labourFilter, setLabourFilter, bulk, setBulk }) {
   const D = useData();
   const tabs = D.can.seeReports ? TABS_ALL : TABS_LABOUR;
   const current = tabs.includes(tab) ? tab : 'entry';
@@ -132,7 +134,7 @@ function Main({ updateReady, onUpdate, tab, setTab, date, setDate, labourId, set
           <Khata key={khataLabour.id} labour={khataLabour} initialPeriod={khata.period} onBack={() => setKhata(null)} />
         ) : (
           <>
-            {current === 'entry' && <Entry date={date} setDate={setDate} labourId={labourId} setLabourId={setLabourId} goTab={goTab} />}
+            {current === 'entry' && <EntryTab date={date} setDate={setDate} labourId={labourId} setLabourId={setLabourId} goTab={goTab} bulk={bulk} setBulk={setBulk} />}
             {current === 'roz' && <Roz date={date} setDate={setDate} openEntry={openEntry} openKhata={openKhata} openPending={openPending} />}
             {current === 'hafta' && <Hafta ws={weekWs} setWs={setWeekWs} openKhata={openKhata} openPending={openPending} openDay={(d) => { setDate(d); goTab('roz'); }} />}
             {current === 'mahina' && <Mahina view={mahinaView} setView={setMahinaView} openKhata={openKhata} />}

@@ -380,3 +380,8 @@ label.datebar-label .hidden-date { pointer-events: auto; }
 .tg-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .tg-hour { margin-left: auto; min-height: 36px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; padding: 0 6px; font-weight: 600; }
 .ok-text { color: var(--green); font-weight: 600; margin: 0; }
+
+/* ---------- Bulk entry ---------- */
+.bulk-card { border: 2px solid #b9dcea; }
+.bulk-date { font-weight: 700; color: var(--brand-dark); margin: 2px 0; }
+.week-day.bulk-cur { background: var(--brand-soft); border-radius: 8px; }

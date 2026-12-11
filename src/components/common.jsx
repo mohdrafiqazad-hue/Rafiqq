@@ -45,7 +45,7 @@ export function DateBar({ date, onChange }) {
  * Mahine ka calendar. marks: Map(date -> 'full' | 'part'); tap karke date chunein.
  * Pichli aur agli dono taraf ja sakte hain.
  */
-export function MonthCalendar({ date, onPick, marks }) {
+export function MonthCalendar({ date, onPick, marks, legend }) {
   const [ym, setYm] = useState(date.slice(0, 7));
   const [lastDate, setLastDate] = useState(date);
   if (date !== lastDate) {
@@ -76,8 +76,9 @@ export function MonthCalendar({ date, onPick, marks }) {
         ) : <span key={`e${i}`} />))}
       </div>
       <div className="cal-legend">
-        <span><i className="lg full" /> {t('cal.full')}</span>
-        <span><i className="lg part" /> {t('cal.part')}</span>
+        {(legend || [['full', t('cal.full')], ['part', t('cal.part')]]).map(([cls, label]) => (
+          <span key={cls}><i className={`lg ${cls}`} /> {label}</span>
+        ))}
       </div>
     </div>
   );
